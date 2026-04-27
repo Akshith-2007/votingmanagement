@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="detail-card">
+    <h2>{{ election.title }}</h2>
+    <p>{{ election.description or 'No description available.' }}</p>
+    <p><strong>Start:</strong> {{ election.start_date }}</p>
+    <p><strong>End:</strong> {{ election.end_date }}</p>
+    <p><strong>Status:</strong> {{ status|capitalize }}</p>
+
+    {% if vote %}
+      <div class="alert alert-info">
+        You have already voted in this election.
+      </div>
+    {% endif %}
+
+    {% if status == 'active' and not vote %}
+      {% if candidates %}
+        <form method="post" action="{{ url_for('vote', election_id=election.id) }}">
+          <div class="candidates">
+            {% for candidate in candidates %}
+              <label class="candidate-card">
+                <input type="radio" name="candidate_id" value="{{ candidate.id }}" required />
+                <div>
+                  <strong>{{ candidate.name }}</strong>
+                  <p>{{ candidate.party or 'Independent' }}</p>
+                  <small>{{ candidate.description or 'No description provided.' }}</small>
+                </div>
+              </label>
+            {% endfor %}
+          </div>
+          <button type="submit">Cast Vote</button>
+        </form>
+      {% else %}
+        <div class="alert alert-info">
+          No candidates have been added for this election yet. Please ask the admin to add candidates before voting.
+        </div>
+      {% endif %}
+    {% elif status == 'active' and vote %}
+      <p>You already voted. Results will appear after the election closes.</p>
+    {% elif status == 'upcoming' %}
+      <p>This election has not started yet. Please return when voting opens.</p>
+    {% else %}
+      <p>Voting has ended.</p>
+    {% endif %}
+
+    <div class="detail-actions">
+      <a class="button button-secondary" href="{{ url_for('election_results', election_id=election.id) }}">View Results</a>
+      <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+  </section>
+{% endblock %}

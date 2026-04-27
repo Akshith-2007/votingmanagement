@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="form-card auth-card">
+    <h2>My Profile</h2>
+    <form method="post">
+      <label>Username</label>
+      <input type="text" readonly value="{{ user.username }}" />
+
+      <label>Full Name</label>
+      <input type="text" name="full_name" required value="{{ user.full_name or '' }}" />
+
+      <label>Voter Type</label>
+      <select name="voter_type">
+        <option value="college" {% if user.voter_type != 'school' %}selected{% endif %}>College</option>
+        <option value="school" {% if user.voter_type == 'school' %}selected{% endif %}>School</option>
+      </select>
+
+      <div class="section-card college-section">
+        <h3>College details</h3>
+        <label>College Name</label>
+        <input type="text" name="college_name" value="{{ user.college_name or '' }}" />
+        <label>Branch</label>
+        <input type="text" name="branch" value="{{ user.branch or '' }}" />
+        <label>Year</label>
+        <input type="text" name="year" value="{{ user.year or '' }}" />
+        <label>Section</label>
+        <input type="text" name="section" value="{{ user.section or '' }}" />
+        <label>Roll Number</label>
+        <input type="text" name="college_roll_number" value="{% if user.voter_type == 'college' %}{{ user.roll_number or '' }}{% endif %}" />
+      </div>
+
+      <div class="section-card school-section">
+        <h3>School details</h3>
+        <label>School Name</label>
+        <input type="text" name="school_name" value="{{ user.school_name or '' }}" />
+        <label>Class</label>
+        <input type="text" name="class_name" value="{{ user.class_name or '' }}" />
+        <label>Roll Number</label>
+        <input type="text" name="school_roll_number" value="{% if user.voter_type == 'school' %}{{ user.roll_number or '' }}{% endif %}" />
+      </div>
+
+      <label>Change Password (optional)</label>
+      <input type="password" name="password" />
+
+      <button type="submit">Update Profile</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+  </section>
+
+  <script>
+    const voterTypeSelect = document.querySelector('[name="voter_type"]');
+    const collegeSection = document.querySelector('.college-section');
+    const schoolSection = document.querySelector('.school-section');
+    function updateProfileSections() {
+      if (!voterTypeSelect) return;
+      const isCollege = voterTypeSelect.value === 'college';
+      collegeSection.style.display = isCollege ? 'block' : 'none';
+      schoolSection.style.display = isCollege ? 'none' : 'block';
+    }
+    if (voterTypeSelect) {
+      voterTypeSelect.addEventListener('change', updateProfileSections);
+      updateProfileSections();
+    }
+  </script>
+{% endblock %}

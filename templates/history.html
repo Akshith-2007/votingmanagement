@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="detail-card">
+    <h2>My History</h2>
+
+    <section>
+      <h3>Vote History</h3>
+      {% if votes %}
+        <table>
+          <thead>
+            <tr><th>Election</th><th>Candidate</th><th>Voted At</th></tr>
+          </thead>
+          <tbody>
+            {% for vote in votes %}
+              <tr>
+                <td>{{ vote.election_title }}</td>
+                <td>{{ vote.candidate_name }}</td>
+                <td>{{ vote.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No votes recorded yet.</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h3>Candidate Requests</h3>
+      {% if requests %}
+        <table>
+          <thead>
+            <tr><th>Election</th><th>Statement</th><th>Status</th><th>Requested At</th></tr>
+          </thead>
+          <tbody>
+            {% for request in requests %}
+              <tr>
+                <td>{{ request.election_title or 'Any election' }}</td>
+                <td>{{ request.statement }}</td>
+                <td>{{ request.status|capitalize }}</td>
+                <td>{{ request.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No candidate requests sent yet.</p>
+      {% endif %}
+    </section>
+
+    <div class="detail-actions">
+      <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+      <a class="button button-secondary" href="{{ url_for('request_candidate') }}">New Request</a>
+    </div>
+  </section>
+{% endblock %}

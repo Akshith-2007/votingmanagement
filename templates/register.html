@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="form-card auth-card">
+    <h2>Voter Registration</h2>
+    <div class="auth-note">
+      <p>Only voter accounts can be created here. Admin access is reserved for the preconfigured administrator.</p>
+    </div>
+    <form method="post">
+      <label>Full Name</label>
+      <input type="text" name="full_name" required value="{{ request.form.get('full_name', '') }}" />
+      <label>Username</label>
+      <input type="text" name="username" required value="{{ request.form.get('username', '') }}" />
+      <label>Voter Type</label>
+      <select name="voter_type" id="voter-type-select">
+        <option value="college" {% if request.form.get('voter_type', 'college') == 'college' %}selected{% endif %}>College</option>
+        <option value="school" {% if request.form.get('voter_type') == 'school' %}selected{% endif %}>School</option>
+      </select>
+
+      <div class="section-card college-section">
+        <h3>College details</h3>
+        <label>College Name</label>
+        <input type="text" name="college_name" value="{{ request.form.get('college_name', '') }}" />
+        <label>Branch</label>
+        <input type="text" name="branch" value="{{ request.form.get('branch', '') }}" />
+        <label>Year</label>
+        <input type="text" name="year" value="{{ request.form.get('year', '') }}" />
+        <label>Section</label>
+        <input type="text" name="section" value="{{ request.form.get('section', '') }}" />
+        <label>Roll Number</label>
+        <input type="text" name="college_roll_number" value="{{ request.form.get('college_roll_number', '') }}" />
+      </div>
+
+      <div class="section-card school-section">
+        <h3>School details</h3>
+        <label>School Name</label>
+        <input type="text" name="school_name" value="{{ request.form.get('school_name', '') }}" />
+        <label>Class</label>
+        <input type="text" name="class_name" value="{{ request.form.get('class_name', '') }}" />
+        <label>Roll Number</label>
+        <input type="text" name="school_roll_number" value="{{ request.form.get('school_roll_number', '') }}" />
+      </div>
+
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <label>Confirm Password</label>
+      <input type="password" name="confirm_password" required />
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login', role='voter') }}">Login here</a>.</p>
+    <script>
+      const registerTypeSelect = document.getElementById('voter-type-select');
+      const collegeSection = document.querySelector('.college-section');
+      const schoolSection = document.querySelector('.school-section');
+      function toggleRegistrationSections() {
+        if (!registerTypeSelect) return;
+        const isCollege = registerTypeSelect.value === 'college';
+        collegeSection.style.display = isCollege ? 'block' : 'none';
+        schoolSection.style.display = isCollege ? 'none' : 'block';
+      }
+      if (registerTypeSelect) {
+        registerTypeSelect.addEventListener('change', toggleRegistrationSections);
+        toggleRegistrationSections();
+      }
+    </script>
+  </section>
+{% endblock %}

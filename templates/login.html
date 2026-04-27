@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="form-card auth-card">
+    <h2>{{ 'Admin Login' if role == 'admin' else 'Voter Login' }}</h2>
+    {% if role == 'admin' %}
+      <div class="auth-note">
+        <p>Admin registration is disabled. Use the preconfigured admin account below:</p>
+        <p><strong>Username:</strong> admin<br><strong>Password:</strong> admin123</p>
+      </div>
+    {% else %}
+      <div class="auth-switch">
+        <p>Want admin access? <a href="{{ url_for('login', role='admin') }}">Login as Admin</a></p>
+      </div>
+    {% endif %}
+    <form method="post">
+      <input type="hidden" name="role" value="{{ role }}" />
+      <label>Username</label>
+      <input type="text" name="username" required />
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+    {% if role != 'admin' %}
+      <p>Don't have a voter account? <a href="{{ url_for('register') }}">Register here</a>.</p>
+    {% else %}
+      <p>Only voters can register. <a href="{{ url_for('register') }}">Go to Voter Register</a></p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="form-card">
+    <h2>Create Election</h2>
+    <form method="post">
+      <label>Title</label>
+      <input type="text" name="title" required />
+      <label>Description</label>
+      <textarea name="description" rows="4"></textarea>
+      <label>Election Type</label>
+      <select name="election_type" required>
+        <option value="">Select type</option>
+        <option value="college">College</option>
+        <option value="school">School</option>
+      </select>
+      <label>Institution Name</label>
+      <input type="text" name="institution_name" required />
+      <label>Start Date (UTC)</label>
+      <input type="datetime-local" name="start_date" required />
+      <label>End Date (UTC)</label>
+      <input type="datetime-local" name="end_date" required />
+      <button type="submit">Create Election</button>
+    </form>
+  </section>
+{% endblock %}

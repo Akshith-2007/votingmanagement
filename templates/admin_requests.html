@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="detail-card">
+    <h2>Candidate Requests</h2>
+    {% if requests %}
+      <table>
+        <thead>
+          <tr><th>User</th><th>Election</th><th>Statement</th><th>Status</th><th>Requested At</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for request in requests %}
+            <tr>
+              <td>{{ request.username }} ({{ request.full_name or 'No name' }})</td>
+              <td>{{ request.election_title or 'Any election' }}</td>
+              <td>{{ request.statement }}</td>
+              <td>{{ request.status|capitalize }}</td>
+              <td>{{ request.created_at }}</td>
+              <td>
+                {% if request.status == 'pending' %}
+                  <form method="post" action="{{ url_for('admin_request_update', request_id=request.id) }}">
+                    <button class="button button-secondary" name="status" value="approved" type="submit">Approve</button>
+                    <button class="button button-danger" name="status" value="rejected" type="submit">Reject</button>
+                  </form>
+                {% else %}
+                  <span>{{ request.status|capitalize }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No candidate requests at this time.</p>
+    {% endif %}
+    <div class="detail-actions">
+      <a class="button" href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+    </div>
+  </section>
+{% endblock %}

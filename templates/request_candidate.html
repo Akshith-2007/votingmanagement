@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="form-card auth-card">
+    <h2>Request to Contest</h2>
+    <p>Submit a request to the admin if you want to contest as a candidate in an election.</p>
+    <form method="post">
+      <label>Election</label>
+      <select name="election_id">
+        <option value="">Select an election (optional)</option>
+        {% for election in elections %}
+          <option value="{{ election.id }}">{{ election.title }} ({{ election.start_date }} to {{ election.end_date }})</option>
+        {% endfor %}
+      </select>
+
+      <label>Why do you want to contest?</label>
+      <textarea name="statement" rows="5" required>{{ request.form.get('statement', '') }}</textarea>
+      <button type="submit">Send Request</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+  </section>
+{% endblock %}

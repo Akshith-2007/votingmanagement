@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section>
+    <div class="admin-header">
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p>Manage elections, candidates, and view results.</p>
+      </div>
+      <div class="admin-header-actions">
+        <a class="button button-secondary" href="{{ url_for('admin_requests') }}">Candidate Requests</a>
+        <a class="button" href="{{ url_for('create_election') }}">Create Election</a>
+      </div>
+    </div>
+
+    <div class="grid-list">
+      {% for item in elections %}
+        <article class="card">
+          <h3>{{ item.data.title }}</h3>
+          <p>{{ item.data.description or 'No description yet.' }}</p>
+          <p><strong>Type:</strong> {{ item.data.election_type|capitalize or 'Open' }}</p>
+          <p><strong>Institution:</strong> {{ item.data.institution_name or 'All' }}</p>
+          <p><strong>Status:</strong> {{ item.status|capitalize }}</p>
+          <p><strong>Candidates:</strong> {{ item.candidates }}</p>
+          <div class="card-actions">
+            <a class="button" href="{{ url_for('manage_candidates', election_id=item.data.id) }}">Candidates</a>
+            <a class="button button-secondary" href="{{ url_for('admin_results', election_id=item.data.id) }}">Results</a>
+            {% if item.status == 'closed' %}
+              <form method="post" action="{{ url_for('delete_election', election_id=item.data.id) }}" class="inline-form">
+                <button class="button button-danger" type="submit" onclick="return confirm('Delete this closed election permanently?');">Delete</button>
+              </form>
+            {% endif %}
+          </div>
+      {% endfor %}
+    </div>
+
+    <section class="table-section">
+      <h3>Registered Voters</h3>
+      {% if voters %}
+        <table>
+          <thead>
+            <tr><th>Username</th><th>Name</th><th>Type</th><th>Institution</th><th>Roll No.</th><th>Registered</th></tr>
+          </thead>
+          <tbody>
+            {% for voter in voters %}
+              <tr>
+                <td>{{ voter.username }}</td>
+                <td>{{ voter.full_name or '-' }}</td>
+                <td>{{ voter.voter_type|capitalize or '-' }}</td>
+                <td>
+                  {% if voter.voter_type == 'college' %}
+                    {{ voter.college_name or '-' }}
+                  {% else %}
+                    {{ voter.school_name or '-' }}
+                  {% endif %}
+                </td>
+                <td>{{ voter.roll_number or '-' }}</td>
+                <td>{{ voter.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No voters registered yet.</p>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}

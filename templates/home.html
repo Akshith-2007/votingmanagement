@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="badge">Fair Election System</span>
+      <h1>Secure voting for administrators and voters</h1>
+      <p>Run transparent elections with dedicated admin controls and a smooth voter experience.</p>
+      <div class="hero-actions">
+        <a class="button" href="{{ url_for('login', role='voter') }}">Voter Login</a>
+        <a class="button button-secondary" href="{{ url_for('register') }}">Voter Register</a>
+        <a class="button button-ghost" href="{{ url_for('login', role='admin') }}">Admin Login</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-card">
+        <h3>Admin account</h3>
+        <p>Admin registration is disabled. Use the provided administrator account to manage elections and candidates.</p>
+        <div class="credential-card">
+          <p><strong>Username:</strong> admin</p>
+          <p><strong>Password:</strong> admin123</p>
+        </div>
+      </div>
+      <div class="panel-card accent-card">
+        <h3>Voter access</h3>
+        <p>Voters can register, login, and cast a single vote per election. Results are visible after polls close.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

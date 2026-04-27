@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="detail-card">
+    <h2>Results for {{ election.title }}</h2>
+    {% if results %}
+      <div class="results-grid">
+        {% for row in results %}
+          <article class="card">
+            <h3>{{ row.name }}</h3>
+            <p><strong>Party:</strong> {{ row.party or 'Independent' }}</p>
+            <p>{{ row.description or 'No description available.' }}</p>
+            <p class="result-count">Votes: {{ row.vote_count }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No candidates or votes recorded yet.</p>
+    {% endif %}
+    {% if not admin_view %}
+      <div class="detail-actions">
+        <a class="button" href="{{ url_for('dashboard') }}">Dashboard</a>
+      </div>
+    {% else %}
+      <div class="detail-actions">
+        <a class="button" href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

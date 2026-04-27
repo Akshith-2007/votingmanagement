@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section>
+    <h2>Voter Dashboard</h2>
+    {% if elections %}
+      <div class="grid-list">
+        {% for item in elections %}
+          <article class="card">
+            <h3>{{ item.data.title }}</h3>
+            <p>{{ item.data.description or 'No description yet.' }}</p>
+            <p><strong>Status:</strong> {{ item.status|capitalize }}</p>
+            {% if item.vote %}
+              <p class="tag voted">Already Voted</p>
+            {% endif %}
+            <div class="card-actions">
+              <a class="button" href="{{ url_for('election_details', election_id=item.data.id) }}">View</a>
+              {% if item.status == 'active' and not item.vote %}
+                <a class="button button-secondary" href="{{ url_for('election_details', election_id=item.data.id) }}">Vote now</a>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No elections available yet. Please check back later.</p>
+    {% endif %}
+  </section>
+{% endblock %}
